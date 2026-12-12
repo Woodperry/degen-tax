@@ -63,7 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main>{children}</main>
         <footer className="foot">
           <span>
-            Market and on-chain data by{' '}
+            Data by{' '}
             <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer">
               CoinGecko API
             </a>

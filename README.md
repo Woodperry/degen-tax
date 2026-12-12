@@ -8,7 +8,19 @@ Paste any Solana wallet (or connect Phantom / Solflare). The app reads every lon
 > **Degen Tax paid: $575**
 > Put in $400 · Coins today $37 · In NVDAx instead $612
 
-Built for **Long Tail**, the Solana hackathon by CoinGecko API × Superteam (1–15 December 2026), by [@Theendin_](https://x.com/Theendin_).
+Built for **Long Tail**, the Solana hackathon by CoinGecko API × Superteam (1–15 December 2026), by [@Theendin_](https://x.com/Theendin_). **Track: Consumer Apps.**
+
+- **Live app:** https://degentask.vercel.app
+- **Backup mirror** (for networks that block Vercel, e.g. some Nigerian ISPs): https://degen-tax.netlify.app
+- **Demo video:** _link coming_
+
+### Built during the hackathon
+
+DEGEN TAX is a new project, written from scratch on 12 December 2026 inside the build window. It is not based on a Builder Kit recipe or template: the wallet reader, the CoinGecko pricing pipeline, the bag-vs-xStock comparison, the result page and the share-card generator are all original to this repo.
+
+## Screenshots
+
+_Screenshots from the live app go in `docs/` (home, result, coin-by-coin, share card)._
 
 ## Two ways to use it
 
@@ -24,6 +36,7 @@ Every result page has its own link and share card, so you can switch period (7D 
 | Price the bag | `GET /onchain/networks/solana/tokens/multi/{addresses}?include=top_pools` | Current price, name, logo and most liquid pool for up to 30 tokens per call |
 | Price history | `GET /onchain/networks/solana/pools/{pool}/ohlcv/day?token={mint}` | Each coin's daily close on the start date (or its first trading day, if it's younger) |
 | The stock side | `GET /coins/{xstock-id}/market_chart?vs_currency=usd&interval=daily` | Daily prices of the xStock you compare against |
+| Live stock list | `GET /coins/markets?ids=…&price_change_percentage=30d` | Prices, logos and 30-day change for the xStocks on the home page and ticker |
 
 This is the long tail in both directions: tiny Solana memecoins on one side, tokenized blue-chip stocks on the other, from one data source.
 
@@ -31,7 +44,7 @@ This is the long tail in both directions: tiny Solana memecoins on one side, tok
 
 | What | How | Where |
 |---|---|---|
-| Reading the wallet | `getTokenAccountsByOwner` on both the SPL Token and Token-2022 programs, parsed balances, NFTs and empty accounts skipped | `lib/solana.ts` |
+| Reading the wallet | `getTokenAccountsByOwner` on both the SPL Token and Token-2022 programs, parsed balances, NFTs and empty accounts skipped, with RPC fallbacks | `lib/solana.ts` |
 | Connect wallet | Optional Phantom / Solflare connect to fill in your address. Read-only: nothing is signed | `components/StartForm.tsx` |
 | The benchmark | The stocks are xStocks, SPL tokens on Solana backed 1:1 by real shares | `lib/stocks.ts` |
 
@@ -54,7 +67,7 @@ cp .env.example .env.local   # add your CoinGecko API key
 npm run dev
 ```
 
-On Vercel, add `COINGECKO_API_KEY` (and optionally `SOLANA_RPC_URL`, `NEXT_PUBLIC_SITE_URL`) under Settings → Environment Variables. No API keys are committed to this repo.
+On Vercel or Netlify, add `COINGECKO_API_KEY` (and optionally `SOLANA_RPC_URL`, `NEXT_PUBLIC_SITE_URL`) as environment variables. `SOLANA_RPC_URL` is optional: without it the app falls back to free public Solana RPCs. **No API keys are committed to this repo.**
 
 Next.js 14 (App Router) · CoinGecko API (Analyst plan) · Solana JSON-RPC · `next/og` share cards · Vercel.
 

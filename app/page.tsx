@@ -65,9 +65,9 @@ export default async function Home() {
         <StartForm />
 
         <div className="example" aria-label="Example bill">
-          <span className="example-tag">Example bill</span>
+          <span className="example-tag">Sample bill · made-up numbers</span>
           <div className="example-top">
-            <span>Wallet 9fQe…k2Lm · 90 days</span>
+            <span>Sample wallet · 90 days</span>
             <span>vs NVDAx</span>
           </div>
           <h3>Degen Tax paid.</h3>
@@ -134,7 +134,7 @@ export default async function Home() {
       <section className="section">
         <div className="section-head">
           <h2>Your bag is up against these</h2>
-          <p>Tokenized stocks on Solana, priced live by CoinGecko. Pick any of them on the form.</p>
+          <p>Tokenized stocks on Solana, priced live. Pick any of them on the form. Data by CoinGecko API.</p>
         </div>
         <div className="rows">
           {STOCKS.map((s) => {

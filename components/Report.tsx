@@ -162,7 +162,7 @@ export default function Report({ result: r, basePath, keep = '', taxpayer, cardU
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="cardimg" src={cardUrl} alt="Your Degen Tax share card" width={1200} height={630} />
         <p className="note">
-          Balances are read from Solana. Each coin is priced from its most liquid pool&apos;s daily candles on CoinGecko; the
+          Data by CoinGecko API. Balances are read from Solana. Each coin is priced from its most liquid pool&apos;s daily candles on CoinGecko; the
           stock side uses the {r.stock.name} xStock on Solana, priced by CoinGecko. It assumes you held today&apos;s amounts the
           whole time. Stablecoins and SOL are left out.
           {r.skipped.length > 0 && ` Skipped: ${r.skipped.map((s) => `${s.symbol} (${s.reason})`).join(', ')}.`}
