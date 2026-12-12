@@ -39,7 +39,7 @@ export default function Report({ result: r, basePath, keep = '', taxpayer, cardU
 
   return (
     <>
-      <section className="hero">
+      <section className={`hero ${tone === 'loss' ? 'loss' : ''}`}>
         <div className="status">
           <span className="mark" aria-hidden="true">
             %

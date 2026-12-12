@@ -36,6 +36,11 @@ export default async function Home() {
     markets = {};
   }
 
+  const tickers = STOCKS.flatMap((s) => {
+    const m = markets[s.id];
+    return m?.price != null ? [{ ticker: s.ticker, image: m.image, price: m.price, change: m.change30d }] : [];
+  });
+
   return (
     <>
       <section className="hero">
@@ -58,7 +63,44 @@ export default async function Home() {
           Nvidia, Tesla or the S&amp;P&nbsp;500. The gap is your Degen Tax.
         </p>
         <StartForm />
+
+        <div className="example" aria-label="Example bill">
+          <span className="example-tag">Example bill</span>
+          <div className="example-top">
+            <span>Wallet 9fQe…k2Lm · 90 days</span>
+            <span>vs NVDAx</span>
+          </div>
+          <h3>Degen Tax paid.</h3>
+          <div className="amt">$575.20</div>
+          <div className="example-rows">
+            <div className="example-row">
+              <span>$BONK</span>
+              <span>$400 → <b>$37</b> · NVDAx $612</span>
+            </div>
+            <div className="example-row">
+              <span>$WIF</span>
+              <span>$250 → <b>$181</b> · NVDAx $383</span>
+            </div>
+          </div>
+        </div>
       </section>
+
+      {tickers.length > 0 && (
+        <div className="ticker" aria-label="Live xStock prices from CoinGecko">
+          <div className="ticker-track">
+            {[...tickers, ...tickers].map((s, i) => (
+              <span className="tick" key={i} aria-hidden={i >= tickers.length ? true : undefined}>
+                {s.image && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={s.image} alt="" />
+                )}
+                <b>{s.ticker}</b>${s.price.toLocaleString('en-US', { maximumFractionDigits: 2 })}
+                {s.change != null && <span className={s.change >= 0 ? 'up' : 'down'}>{`${s.change >= 0 ? '+' : ''}${s.change.toFixed(1)}%`}</span>}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
 
       <section className="section">
         <div className="section-head">
