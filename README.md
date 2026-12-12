@@ -20,7 +20,13 @@ DEGEN TAX is a new project, written from scratch on 12 December 2026 inside the 
 
 ## Screenshots
 
-_Screenshots from the live app go in `docs/` (home, result, coin-by-coin, share card)._
+Taken from the live app on mobile.
+
+| Home | The form | Live xStocks ticker | Stocks priced by CoinGecko |
+|---|---|---|---|
+| <img src="docs/home.jpg" width="200"> | <img src="docs/form-and-sample.jpg" width="200"> | <img src="docs/sample-bill-and-ticker.jpg" width="200"> | <img src="docs/live-xstocks.jpg" width="200"> |
+
+The sample bill on the home page is labelled "made-up numbers"; every other figure is live data.
 
 ## Two ways to use it
 

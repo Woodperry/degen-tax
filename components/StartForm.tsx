@@ -24,7 +24,16 @@ export default function StartForm() {
 
   async function connect() {
     setErr('');
-    if (!window.solana) return setErr('No Solana wallet found in this browser. Paste your address instead.');
+    if (!window.solana) {
+      // On phones, wallets live in their own apps: reopen this page inside Phantom's browser.
+      if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+        const here = encodeURIComponent(window.location.href);
+        const ref = encodeURIComponent(window.location.origin);
+        window.location.href = `https://phantom.app/ul/browse/${here}?ref=${ref}`;
+        return;
+      }
+      return setErr('No Solana wallet found in this browser. Install Phantom or paste your address instead.');
+    }
     try {
       const res = await window.solana.connect();
       setMode('wallet');

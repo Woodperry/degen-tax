@@ -39,7 +39,7 @@ main { flex: 1; width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 20px;
 .status { display: inline-flex; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 8px 18px 8px 8px; text-align: left; }
 .status .mark { width: 40px; height: 40px; }
 .status b { display: block; font-size: 16px; }
-.status span { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 14px; }
+.status > div > span { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 14px; }
 .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block; }
 .dot.red { background: var(--red); }
 h1.big { font-size: clamp(46px, 9.5vw, 96px); line-height: 0.98; letter-spacing: -0.055em; font-weight: 800; margin: 34px 0 22px; max-width: 12ch; }
