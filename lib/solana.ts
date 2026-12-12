@@ -2,7 +2,7 @@ import 'server-only';
 
 const RPC_URL = process.env.SOLANA_RPC_URL || 'https://api.mainnet-beta.solana.com';
 const TOKEN_PROGRAM = 'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA';
-const TOKEN_2022_PROGRAM = 'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEjjK1jx';
+const TOKEN_2022_PROGRAM = 'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb';
 
 /** Coins left out of "the bag": stablecoins and SOL itself. */
 export const EXCLUDED_MINTS = new Set([
@@ -37,7 +37,14 @@ async function rpc<T = any>(method: string, params: unknown[]): Promise<T> {
 export async function getHoldings(wallet: string): Promise<Holding[]> {
   const byMint = new Map<string, number>();
   for (const programId of [TOKEN_PROGRAM, TOKEN_2022_PROGRAM]) {
-    const result = await rpc<any>('getTokenAccountsByOwner', [wallet, { programId }, { encoding: 'jsonParsed' }]);
+    let result: any;
+    try {
+      result = await rpc<any>('getTokenAccountsByOwner', [wallet, { programId }, { encoding: 'jsonParsed' }]);
+    } catch (e) {
+      // Classic SPL tokens are required; Token-2022 is a bonus, so a failure there is skipped.
+      if (programId === TOKEN_PROGRAM) throw e;
+      continue;
+    }
     for (const acc of result?.value ?? []) {
       const info = acc.account?.data?.parsed?.info;
       const amt = info?.tokenAmount;
