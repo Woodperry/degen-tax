@@ -3,25 +3,23 @@ import StartForm from '@/components/StartForm';
 export default function Home() {
   return (
     <>
-      <section className="hero">
-        <h1>
-          What did your bag <em>cost you?</em>
-        </h1>
-        <p>
-          Your Degen Tax is the gap between your memecoins and the same money in stocks. Paste a Solana wallet. We read every long-tail coin in it from Solana, price its history with CoinGecko, and
-          show what the same money would be worth today in tokenized stocks like Nvidia, Tesla or the S&amp;P&nbsp;500.
-        </p>
-        <div className="example">
-          Example:
-          <br />
-          $400 into $BONKWIF → <b>$37</b>
-          <br />
-          Same $400 into NVDAx → $612
-          <br />
-          Degen Tax paid: <b>$575</b>
+      <StartForm />
+      <section className="sample">
+        <div>
+          <h2>What you get back</h2>
+          <p>
+            A stamped assessment. Every coin gets a line, priced on the day your period started, next to the same dollars
+            in Nvidia, Tesla, the S&amp;P 500 or another xStock. The gap at the bottom is your Degen Tax.
+          </p>
+        </div>
+        <div>
+          <h2>If your coins won</h2>
+          <p>
+            You get a refund stamp instead, and the bill tells you how far you beat Wall Street. Either way there&apos;s a card
+            to post on X, so your followers can file theirs.
+          </p>
         </div>
       </section>
-      <StartForm />
     </>
   );
 }

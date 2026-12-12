@@ -1,19 +1,23 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 
-export default function ShareBar({ title, tone, ticker }: { title: string; tone: 'loss' | 'win' | 'even'; ticker: string }) {
+export default function ShareBar({ tone, amount, ticker }: { tone: 'loss' | 'win' | 'even'; amount: string; ticker: string }) {
   const [copied, setCopied] = useState(false);
 
-  function tweet() {
-    const line =
+  function post() {
+    const text =
       tone === 'loss'
-        ? `${title} 💀\n\nMy Solana bag vs ${ticker}. Should've bought stocks.\n\nWhat's your Degen Tax?`
+        ? `Just got my Degen Tax bill: ${amount} 💀\n\nThat's what my Solana bag cost me vs ${ticker}. Should've bought stocks.\n\nFile yours:`
         : tone === 'win'
-          ? `${title} 🏆\n\nMy Solana bag vs ${ticker}. Wall Street could never.\n\nWhat's your Degen Tax?`
-          : `My Solana bag vs ${ticker}: ${title}\n\nWhat's your Degen Tax?`;
-    const url = `https://x.com/intent/post?text=${encodeURIComponent(line)}&url=${encodeURIComponent(window.location.href)}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
+          ? `The Degen Tax office owes ME ${amount} 🏆\n\nMy Solana bag beat ${ticker}. Wall Street could never.\n\nFile yours:`
+          : `My Solana bag vs ${ticker}: dead even. No Degen Tax due.\n\nFile yours:`;
+    window.open(
+      `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(window.location.href)}`,
+      '_blank',
+      'noopener,noreferrer',
+    );
   }
 
   async function copy() {
@@ -22,18 +26,21 @@ export default function ShareBar({ title, tone, ticker }: { title: string; tone:
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
-      /* clipboard blocked: nothing to do */
+      /* clipboard blocked */
     }
   }
 
   return (
-    <div className="share">
-      <button className="btn" onClick={tweet}>
-        Post my verdict on X
+    <div className="actions">
+      <button className="file" onClick={post}>
+        Post my bill on X
       </button>
-      <button className="btn ghost" style={{ marginTop: 0 }} onClick={copy}>
+      <button className="ghost" onClick={copy}>
         {copied ? 'Link copied' : 'Copy link'}
       </button>
+      <Link className="ghost" href="/">
+        File another return
+      </Link>
     </div>
   );
 }

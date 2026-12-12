@@ -37,7 +37,7 @@ export default async function WalletPage({ params, searchParams }: Props) {
   try {
     const r = await run(params.wallet, days, searchParams.vs);
     const subject = `Wallet ${shortAddr(params.wallet)}`;
-    return <Report result={r} basePath={`/w/${params.wallet}`} subject={subject} cardUrl={cardQuery(r, subject)} />;
+    return <Report result={r} basePath={`/w/${params.wallet}`} taxpayer={subject} cardUrl={cardQuery(r, subject)} />;
   } catch (e) {
     return <ErrorBox message={(e as Error).message} />;
   }

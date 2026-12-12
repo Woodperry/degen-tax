@@ -42,7 +42,7 @@ export default async function TokenPage({ params, searchParams }: Props) {
   try {
     const r = await run(params.mint, dollars, parseDays(searchParams.days), searchParams.vs);
     const subject = `${usd(dollars)} in $${r.rows[0].symbol}`;
-    return <Report result={r} basePath={`/t/${params.mint}`} keep={`usd=${dollars}`} subject={subject} cardUrl={cardQuery(r, subject)} />;
+    return <Report result={r} basePath={`/t/${params.mint}`} keep={`usd=${dollars}`} taxpayer={subject} cardUrl={cardQuery(r, subject)} />;
   } catch (e) {
     return <ErrorBox message={(e as Error).message} />;
   }
