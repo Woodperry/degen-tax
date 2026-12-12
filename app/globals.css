@@ -177,3 +177,19 @@ main { isolation: isolate; }
   .pill-btn::before, .hero::before, .ticker-track { animation: none; }
   .pill-btn::before { transform: translateX(130%); }
 }
+
+/* Silver buttons with a green wipe */
+.pill-btn {
+  background: linear-gradient(180deg, #f7f8f9 0%, #d9dde1 38%, #b9bfc5 52%, #d4d8dc 70%, #eef0f2 100%);
+  color: #101213;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(255, 255, 255, 0.12), 0 0 22px rgba(74, 222, 58, 0.22);
+}
+.pill-btn:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #e4e7ea 38%, #c6cbd0 52%, #dfe2e5 70%, #f6f7f8 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), inset 0 -1px 0 rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(255, 255, 255, 0.18), 0 0 30px rgba(74, 222, 58, 0.45), 0 0 80px rgba(74, 222, 58, 0.18);
+}
+.pill-btn::before {
+  mix-blend-mode: normal;
+  background: linear-gradient(105deg, transparent 28%, rgba(74, 222, 58, 0.2) 40%, rgba(74, 222, 58, 0.75) 50%, rgba(74, 222, 58, 0.2) 60%, transparent 72%);
+}
+.pill-btn > * { position: relative; z-index: 2; }
