@@ -6,10 +6,10 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "SHOULD'VE BOUGHT STOCKS",
+  title: 'DEGEN TAX: your Solana bag vs. the stock market',
   description: 'Your Solana memecoin bag vs. the same money in tokenized stocks. See your Degen Tax.',
   openGraph: {
-    title: "SHOULD'VE BOUGHT STOCKS",
+    title: 'DEGEN TAX',
     description: 'Your Solana memecoin bag vs. the same money in tokenized stocks. See your Degen Tax.',
   },
   twitter: { card: 'summary_large_image' },
@@ -23,7 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <header className="top wrap">
           <Link href="/" className="brand">
-            SHOULD&apos;VE <span>BOUGHT</span> STOCKS
+            DEGEN <span>TAX</span>
           </Link>
         </header>
         <main className="wrap">{children}</main>

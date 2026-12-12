@@ -8,10 +8,10 @@ export default function ShareBar({ title, tone, ticker }: { title: string; tone:
   function tweet() {
     const line =
       tone === 'loss'
-        ? `I should've bought stocks. ${title} 💀\n\nMy Solana bag vs ${ticker}:`
+        ? `${title} 💀\n\nMy Solana bag vs ${ticker}. Should've bought stocks.\n\nWhat's your Degen Tax?`
         : tone === 'win'
-          ? `Wall Street could never. ${title} 🏆\n\nMy Solana bag vs ${ticker}:`
-          : `My Solana bag vs ${ticker}: ${title}`;
+          ? `${title} 🏆\n\nMy Solana bag vs ${ticker}. Wall Street could never.\n\nWhat's your Degen Tax?`
+          : `My Solana bag vs ${ticker}: ${title}\n\nWhat's your Degen Tax?`;
     const url = `https://x.com/intent/post?text=${encodeURIComponent(line)}&url=${encodeURIComponent(window.location.href)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   }

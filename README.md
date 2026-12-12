@@ -1,6 +1,6 @@
-# SHOULD'VE BOUGHT STOCKS
+# DEGEN TAX
 
-**Your Solana memecoin bag vs. the same money in tokenized stocks.**
+**What did your Solana bag cost you? Your memecoins vs. the same money in tokenized stocks.**
 
 Paste any Solana wallet (or connect Phantom / Solflare). The app reads every long-tail token in it from Solana, prices each coin's history with CoinGecko, and shows what the same dollars would be worth today in an xStock on Solana: Nvidia, Tesla, Apple, the S&P 500 and more. The gap is your **Degen Tax**. Then it gives you a card to post on X.
 

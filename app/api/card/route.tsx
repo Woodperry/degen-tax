@@ -18,7 +18,7 @@ export async function GET(req: Request) {
   const q = new URL(req.url).searchParams;
   const tone = q.get('tone') === 'win' ? 'win' : q.get('tone') === 'even' ? 'even' : 'loss';
   const accent = tone === 'win' ? '#2ee59d' : tone === 'even' ? '#ffcf4a' : '#ff4d5e';
-  const title = clip(q.get('title'), 60) || "Should've bought stocks";
+  const title = clip(q.get('title'), 60) || 'What is your Degen Tax?';
   const ticker = clip(q.get('ticker'), 10) || 'SPYx';
   const subj = clip(q.get('subj'), 40);
   const days = Number(q.get('days')) || 30;
@@ -28,9 +28,8 @@ export async function GET(req: Request) {
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', background: '#0a0d14', color: '#eef1f7', padding: '56px 64px', fontFamily: 'sans-serif' }}>
         <div style={{ display: 'flex', fontSize: 26, fontWeight: 900, letterSpacing: 1, gap: 10 }}>
-          <span>SHOULD&apos;VE</span>
-          <span style={{ color: '#ff4d5e' }}>BOUGHT</span>
-          <span>STOCKS</span>
+          <span>DEGEN</span>
+          <span style={{ color: '#ff4d5e' }}>TAX</span>
         </div>
         <div style={{ display: 'flex', marginTop: 34, fontSize: 26, color: '#8b94a8' }}>
           {subj} · last {period} · vs {ticker}

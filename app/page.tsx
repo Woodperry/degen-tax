@@ -5,10 +5,10 @@ export default function Home() {
     <>
       <section className="hero">
         <h1>
-          Your bag vs. <em>the stock market.</em>
+          What did your bag <em>cost you?</em>
         </h1>
         <p>
-          Paste a Solana wallet. We read every long-tail coin in it from Solana, price its history with CoinGecko, and
+          Your Degen Tax is the gap between your memecoins and the same money in stocks. Paste a Solana wallet. We read every long-tail coin in it from Solana, price its history with CoinGecko, and
           show what the same money would be worth today in tokenized stocks like Nvidia, Tesla or the S&amp;P&nbsp;500.
         </p>
         <div className="example">

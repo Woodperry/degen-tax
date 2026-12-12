@@ -27,7 +27,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
     const v = verdict(r.totals.degenTax, r.stock.ticker);
     const img = cardQuery(r, `${usd(dollars)} in $${r.rows[0].symbol}`);
     return {
-      title: `${v.title} · SHOULD'VE BOUGHT STOCKS`,
+      title: `${v.title} · DEGEN TAX`,
       openGraph: { title: v.title, images: [{ url: img, width: 1200, height: 630 }] },
       twitter: { card: 'summary_large_image', title: v.title, images: [img] },
     };
