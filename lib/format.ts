@@ -28,9 +28,17 @@ export function shortAddr(a: string) {
   return `${a.slice(0, 4)}…${a.slice(-4)}`;
 }
 
+/** Win, loss or even. "Even" means the gap is under 0.5% of what went in (or under a cent), so small bags are judged fairly. */
+export function toneOf(degenTax: number, putIn: number): 'loss' | 'win' | 'even' {
+  const even = Math.max(0.01, Math.abs(putIn) * 0.005);
+  if (Math.abs(degenTax) < even) return 'even';
+  return degenTax > 0 ? 'loss' : 'win';
+}
+
 /** The headline verdict, used on the page, the share card and the tweet. */
-export function verdict(degenTax: number, ticker: string): { title: string; tone: 'loss' | 'win' | 'even' } {
-  if (Math.abs(degenTax) < 1) return { title: `Dead even with ${ticker}.`, tone: 'even' };
-  if (degenTax > 0) return { title: `Degen Tax paid: ${usd(degenTax)}`, tone: 'loss' };
-  return { title: `You beat ${ticker} by ${usd(-degenTax)}`, tone: 'win' };
+export function verdict(degenTax: number, ticker: string, putIn: number): { title: string; tone: 'loss' | 'win' | 'even' } {
+  const tone = toneOf(degenTax, putIn);
+  if (tone === 'even') return { title: `Dead even with ${ticker}.`, tone };
+  if (tone === 'loss') return { title: `Degen Tax paid: ${usd(degenTax)}`, tone };
+  return { title: `You beat ${ticker} by ${usd(-degenTax)}`, tone };
 }

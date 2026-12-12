@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { Result } from '@/lib/compare';
-import { date, pct, price, usd } from '@/lib/format';
+import { date, pct, price, toneOf, usd } from '@/lib/format';
 import { PERIODS, STOCKS } from '@/lib/stocks';
 import { geckoTerminalUrl } from '@/lib/coingecko';
 import Squiggle from './Squiggle';
@@ -17,7 +17,7 @@ type Props = {
 export default function Report({ result: r, basePath, keep = '', taxpayer, cardUrl }: Props) {
   const link = (days: number, vs: string) => `${basePath}?${keep ? keep + '&' : ''}days=${days}&vs=${vs}`;
   const tax = r.totals.degenTax;
-  const tone: 'loss' | 'win' | 'even' = Math.abs(tax) < 1 ? 'even' : tax > 0 ? 'loss' : 'win';
+  const tone = toneOf(tax, r.totals.valueThen);
   const anyLate = r.rows.some((x) => x.bornLate);
   const period = r.days === 365 ? 'the last year' : `the last ${r.days} days`;
 
@@ -67,7 +67,7 @@ export default function Report({ result: r, basePath, keep = '', taxpayer, cardU
             </>
           )}
         </h1>
-        <div className={`bill-amt ${tone === 'loss' ? 'loss' : 'win'}`}>{usd(Math.abs(tax))}</div>
+        <div className={`bill-amt ${tone}`}>{usd(Math.abs(tax))}</div>
         <p className="lede" style={{ maxWidth: '44ch' }}>
           {anyLate ? 'From each coin’s first trading day in the window' : `Since ${date(r.periodStart)}`}, your coins went from{' '}
           {usd(r.totals.valueThen)} to {usd(r.totals.valueNow)}. The same money in {r.stock.name} would be {usd(r.totals.ifStock)}.

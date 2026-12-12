@@ -98,6 +98,7 @@ a.row:hover { border-color: #353535; background: var(--card-2); }
 .bill-amt { font-family: var(--sans); font-weight: 800; letter-spacing: -0.06em; font-size: clamp(64px, 15vw, 150px); line-height: 0.9; margin: 26px 0 10px; }
 .bill-amt.loss { color: var(--red); }
 .bill-amt.win { color: var(--green); }
+.bill-amt.even { color: var(--text); }
 .duel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 30px; width: 100%; max-width: 760px; }
 .stat { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 18px 20px; text-align: left; }
 .stat small { display: block; color: var(--muted); font-size: 13px; }

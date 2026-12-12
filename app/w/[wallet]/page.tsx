@@ -19,7 +19,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   try {
     const r = await run(params.wallet, parseDays(searchParams.days), searchParams.vs);
     if (!r.rows.length) return {};
-    const v = verdict(r.totals.degenTax, r.stock.ticker);
+    const v = verdict(r.totals.degenTax, r.stock.ticker, r.totals.valueThen);
     const img = cardQuery(r, `Wallet ${shortAddr(params.wallet)}`);
     return {
       title: `${v.title} · DEGEN TAX`,
