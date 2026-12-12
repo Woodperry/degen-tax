@@ -100,3 +100,20 @@ export function priceAt(series: [number, number][], ts: number): { ts: number; p
 export function geckoTerminalUrl(pool: string) {
   return `https://www.geckoterminal.com/${NETWORK}/pools/${pool}`;
 }
+
+export type StockMarket = { id: string; image: string | null; price: number | null; change30d: number | null };
+
+/** Live price, logo and 30-day change for the xStocks shown on the home page. */
+export async function getStockMarkets(ids: string[]): Promise<Record<string, StockMarket>> {
+  const json = await cg<any[]>(`/coins/markets?vs_currency=usd&ids=${ids.join(',')}&price_change_percentage=30d`, 900);
+  const out: Record<string, StockMarket> = {};
+  for (const c of json ?? []) {
+    out[c.id] = {
+      id: c.id,
+      image: c.image ?? null,
+      price: num(c.current_price),
+      change30d: num(c.price_change_percentage_30d_in_currency),
+    };
+  }
+  return out;
+}

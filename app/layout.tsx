@@ -7,15 +7,32 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://degentask.vercel.ap
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: 'DEGEN TAX: what did your Solana bag cost you?',
-  description: 'File your degen tax return. Your Solana memecoins vs. the same money in tokenized stocks.',
+  description: 'Paste a Solana wallet. See what your memecoins cost you against the same money in tokenized stocks.',
   openGraph: {
     title: 'DEGEN TAX',
-    description: 'File your degen tax return. Your Solana memecoins vs. the same money in tokenized stocks.',
+    description: 'Paste a Solana wallet. See what your memecoins cost you against the same money in tokenized stocks.',
   },
   twitter: { card: 'summary_large_image' },
 };
 
-export const viewport: Viewport = { themeColor: '#d3e3cc', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { themeColor: '#0b0b0b', width: 'device-width', initialScale: 1 };
+
+function Contours() {
+  const lines = Array.from({ length: 14 }, (_, i) => {
+    const y = 40 + i * 70;
+    const a = 30 + (i % 4) * 12;
+    return `M -50 ${y} C 250 ${y - a}, 450 ${y + a}, 720 ${y - a / 2} S 1150 ${y + a}, 1500 ${y - a / 3}`;
+  });
+  return (
+    <div className="contours" aria-hidden="true">
+      <svg viewBox="0 0 1440 1000" preserveAspectRatio="xMidYMid slice">
+        {lines.map((d, i) => (
+          <path key={i} d={d} fill="none" stroke="#ffffff" strokeOpacity={0.045} strokeWidth={1.2} />
+        ))}
+      </svg>
+    </div>
+  );
+}
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -25,31 +42,34 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Courier+Prime:wght@400;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
         />
       </head>
       <body>
-        <header className="agency">
-          <div className="agency-in">
-            <Link href="/" className="seal" aria-label="DEGEN TAX home">
-              <span className="seal-ring">DT</span>
-              <span className="seal-name">
-                <strong>Department of Degen Tax</strong>
-                <small>Solana division, est. the first time you aped</small>
+        <Contours />
+        <nav className="nav">
+          <div className="nav-in">
+            <Link href="/" className="logo">
+              <span className="mark" aria-hidden="true">
+                %
               </span>
+              DEGEN TAX
+            </Link>
+            <Link href="/#check" className="pill-btn">
+              Check a wallet
             </Link>
           </div>
-        </header>
-        <main className="desk">{children}</main>
+        </nav>
+        <main>{children}</main>
         <footer className="foot">
-          <p>
-            Data by{' '}
+          <span>
+            Market and on-chain data by{' '}
             <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer">
               CoinGecko API
             </a>
-            . Wallets are read from Solana. Stocks are xStocks on Solana.
-          </p>
-          <p>Not a real tax and not financial advice. Built by @Theendin_ for Long Tail.</p>
+            . Wallets read from Solana.
+          </span>
+          <span>Not financial advice. Built by @Theendin_ for Long Tail.</span>
         </footer>
       </body>
     </html>

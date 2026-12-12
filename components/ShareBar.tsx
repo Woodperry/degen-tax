@@ -9,10 +9,10 @@ export default function ShareBar({ tone, amount, ticker }: { tone: 'loss' | 'win
   function post() {
     const text =
       tone === 'loss'
-        ? `Just got my Degen Tax bill: ${amount} 💀\n\nThat's what my Solana bag cost me vs ${ticker}. Should've bought stocks.\n\nFile yours:`
+        ? `My Degen Tax: ${amount} 💀\n\nThat's what my Solana bag cost me vs ${ticker}. Should've bought stocks.\n\nWhat's yours?`
         : tone === 'win'
-          ? `The Degen Tax office owes ME ${amount} 🏆\n\nMy Solana bag beat ${ticker}. Wall Street could never.\n\nFile yours:`
-          : `My Solana bag vs ${ticker}: dead even. No Degen Tax due.\n\nFile yours:`;
+          ? `My Solana bag beat ${ticker} by ${amount} 🏆\n\nWall Street could never.\n\nWhat's your Degen Tax?`
+          : `My Solana bag vs ${ticker}: dead even.\n\nWhat's your Degen Tax?`;
     window.open(
       `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(window.location.href)}`,
       '_blank',
@@ -31,15 +31,15 @@ export default function ShareBar({ tone, amount, ticker }: { tone: 'loss' | 'win
   }
 
   return (
-    <div className="actions">
-      <button className="file" onClick={post}>
-        Post my bill on X
+    <div className="share">
+      <button className="pill-btn" onClick={post}>
+        Post it on X ↗
       </button>
-      <button className="ghost" onClick={copy}>
+      <button className="pill-ghost" onClick={copy}>
         {copied ? 'Link copied' : 'Copy link'}
       </button>
-      <Link className="ghost" href="/">
-        File another return
+      <Link className="pill-ghost" href="/">
+        Check another wallet
       </Link>
     </div>
   );
