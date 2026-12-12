@@ -1,6 +1,11 @@
 import 'server-only';
 
-const RPC_URL = process.env.SOLANA_RPC_URL || 'https://api.mainnet-beta.solana.com';
+// Your own RPC first (set SOLANA_RPC_URL in Vercel), then free public fallbacks.
+const RPC_URLS = [
+  process.env.SOLANA_RPC_URL,
+  'https://solana-rpc.publicnode.com',
+  'https://api.mainnet-beta.solana.com',
+].filter((u, i, a): u is string => !!u && a.indexOf(u) === i);
 const TOKEN_PROGRAM = 'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA';
 const TOKEN_2022_PROGRAM = 'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb';
 
@@ -20,17 +25,43 @@ export function isAddress(s: string) {
 
 export type Holding = { mint: string; amount: number };
 
+async function rpcOnce<T>(url: string, method: string, params: unknown[]): Promise<T> {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 15000);
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }),
+      cache: 'no-store',
+      signal: ctrl.signal,
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const json = await res.json();
+    if (json.error) {
+      const err = new Error(json.error.message ?? 'unknown') as Error & { fatal?: boolean };
+      // Bad input (e.g. invalid address) won't get better on another server.
+      err.fatal = json.error.code === -32602;
+      throw err;
+    }
+    return json.result as T;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/** Calls each RPC in turn until one answers, so one busy or blocked server doesn't break the app. */
 async function rpc<T = any>(method: string, params: unknown[]): Promise<T> {
-  const res = await fetch(RPC_URL, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }),
-    next: { revalidate: 60 },
-  });
-  if (!res.ok) throw new Error(`Solana RPC returned ${res.status}. Try again in a minute.`);
-  const json = await res.json();
-  if (json.error) throw new Error(`Solana RPC error: ${json.error.message ?? 'unknown'}`);
-  return json.result as T;
+  let last: Error | null = null;
+  for (const url of RPC_URLS) {
+    try {
+      return await rpcOnce<T>(url, method, params);
+    } catch (e) {
+      last = e as Error;
+      if ((e as { fatal?: boolean }).fatal) break;
+    }
+  }
+  throw new Error(`Couldn't read this wallet from Solana right now (${last?.message ?? 'no response'}). Try again in a minute.`);
 }
 
 /** Every fungible SPL token (classic and Token-2022) the wallet holds, read from Solana. */
